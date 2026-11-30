@@ -39,6 +39,7 @@
   let displayFps = 60;
 
   Renderer.init(canvas);
+  document.documentElement.setAttribute('data-theme', 'dark');
 
   function mapTimeSlider(val) {
     if (val === 0) return 1;
@@ -74,12 +75,7 @@
 
   btnTheme.addEventListener('click', () => {
     isDark = !isDark;
-    document.documentElement.setAttribute('data-theme', isDark ? '' : 'light');
-    if (!isDark) {
-      document.documentElement.setAttribute('data-theme', 'light');
-    } else {
-      document.documentElement.removeAttribute('data-theme');
-    }
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     btnTheme.textContent = isDark ? '☀' : '🌙';
   });
 
