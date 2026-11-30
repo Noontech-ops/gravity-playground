@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravity Playground</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="canvas"></canvas>
+
+    <header id="header">
+      <h1>Gravity Playground</h1>
+      <div id="stats">
+        <span id="body-count">0 bodies</span>
+        <span id="energy-display">E: 0</span>
+        <span id="fps-display">60 fps</span>
+      </div>
+    </header>
+
+    <div id="controls">
+      <div class="control-group">
+        <label for="scenario-select">Scenario</label>
+        <select id="scenario-select">
+          <option value="">— choose —</option>
+          <option value="solar-system">Solar System</option>
+          <option value="binary-star">Binary Star</option>
+          <option value="asteroid-field">Asteroid Field</option>
+          <option value="galaxy">Galaxy</option>
+          <option value="figure-eight">Figure Eight</option>
+          <option value="random-chaos">Random Chaos</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="time-slider">Speed <span id="time-value">1.0x</span></label>
+        <input type="range" id="time-slider" min="-10" max="10" step="1" value="0">
+      </div>
+
+      <div class="control-group">
+        <label for="trail-slider">Trails <span id="trail-value">80</span></label>
+        <input type="range" id="trail-slider" min="0" max="200" step="10" value="80">
+      </div>
+
+      <div class="control-group">
+        <label for="mass-slider">New mass <span id="mass-value">10</span></label>
+        <input type="range" id="mass-slider" min="1" max="500" step="1" value="10">
+      </div>
+
+      <div class="control-row">
+        <button id="btn-pause" title="Pause / Play">▶ Play</button>
+        <button id="btn-clear" title="Remove all bodies">Clear</button>
+        <button id="btn-theme" title="Toggle theme">☀</button>
+      </div>
+    </div>
+
+    <div id="drag-indicator" class="hidden"></div>
+    <div id="hint">Click &amp; drag to launch a body. Scroll to zoom.</div>
+  </div>
+
+  <script src="physics.js"></script>
+  <script src="scenarios.js"></script>
+  <script src="renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
